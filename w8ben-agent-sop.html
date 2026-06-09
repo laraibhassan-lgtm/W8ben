@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W-8BEN Agent SOP — Skydo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --sky: #0047FF;
+    --sky-pale: #EEF2FF;
+    --sky-mid: #C7D4FF;
+    --ink: #0D0D14;
+    --ink-60: #5A5A72;
+    --ink-30: #B8B8C8;
+    --ink-10: #F2F2F7;
+    --white: #FFFFFF;
+    --amber: #F59E0B;
+    --amber-pale: #FFFBEB;
+    --green: #059669;
+    --green-pale: #ECFDF5;
+    --red: #DC2626;
+    --red-pale: #FEF2F2;
+    --rule: #E4E4EF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #F7F7FB;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-logo {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .header-divider {
+    width: 1px;
+    height: 20px;
+    background: #333346;
+  }
+  .header-doc {
+    font-size: 12px;
+    color: var(--ink-30);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: var(--ink-30);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 56px);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--rule);
+    padding: 28px 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .sidebar-section-label {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-30);
+    padding: 0 24px 10px;
+    margin-top: 20px;
+  }
+  .sidebar-section-label:first-child { margin-top: 0; }
+  .sidebar-link {
+    display: block;
+    padding: 8px 24px;
+    font-size: 13px;
+    color: var(--ink-60);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.12s;
+    border-left: 2px solid transparent;
+    line-height: 1.4;
+  }
+  .sidebar-link:hover {
+    color: var(--ink);
+    background: var(--sky-pale);
+    border-left-color: var(--sky-mid);
+  }
+  .sidebar-link.active {
+    color: var(--sky);
+    background: var(--sky-pale);
+    border-left-color: var(--sky);
+    font-weight: 500;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 0 48px 80px;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    position: sticky;
+    top: 56px;
+    background: #F7F7FB;
+    padding: 20px 0 16px;
+    z-index: 50;
+  }
+  .search-box {
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-30);
+    font-size: 16px;
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(0,71,255,0.08);
+  }
+  .search-input::placeholder { color: var(--ink-30); }
+  .search-results-count {
+    font-size: 12px;
+    color: var(--ink-60);
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 18px;
+  }
+
+  /* ── PAGE TITLE ── */
+  .page-hero {
+    padding: 36px 0 32px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 40px;
+  }
+  .page-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sky);
+    margin-bottom: 10px;
+  }
+  .page-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--ink-60);
+    line-height: 1.6;
+    max-width: 580px;
+  }
+  .page-updated {
+    margin-top: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-30);
+  }
+
+  /* ── SECTION ── */
+  .sop-section {
+    margin-bottom: 48px;
+    scroll-margin-top: 120px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+
+  /* ── FAQ CARDS ── */
+  .faq-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .faq-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .faq-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .faq-card.highlighted {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 2px rgba(0,71,255,0.12);
+  }
+  .faq-card.hidden { display: none; }
+
+  .faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .faq-q-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--sky);
+    background: var(--sky-pale);
+    border: 1px solid var(--sky-mid);
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.05em;
+  }
+  .faq-question-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .faq-chevron {
+    color: var(--ink-30);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.2s;
+  }
+  .faq-card.open .faq-chevron { transform: rotate(180deg); }
+
+  .faq-answer {
+    display: none;
+    padding: 0 20px 18px 20px;
+    margin-left: 50px;
+  }
+  .faq-card.open .faq-answer { display: block; }
+  .faq-answer p {
+    font-size: 13.5px;
+    color: var(--ink-60);
+    line-height: 1.65;
+  }
+  .faq-answer p + p { margin-top: 8px; }
+
+  /* ── RESPONSE SCRIPTS ── */
+  .script-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .script-card.hidden { display: none; }
+  .script-card.highlighted {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 2px rgba(0,71,255,0.12);
+  }
+  .script-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+    background: #FAFAFA;
+  }
+  .script-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .tag-email { background: var(--sky-pale); color: var(--sky); border: 1px solid var(--sky-mid); }
+  .tag-chat { background: var(--green-pale); color: var(--green); border: 1px solid #A7F3D0; }
+  .tag-warning { background: var(--amber-pale); color: #B45309; border: 1px solid #FDE68A; }
+  .tag-escalate { background: var(--red-pale); color: var(--red); border: 1px solid #FECACA; }
+
+  .script-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+  }
+  .copy-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    color: var(--ink-60);
+    cursor: pointer;
+    transition: all 0.12s;
+    letter-spacing: 0.03em;
+  }
+  .copy-btn:hover { background: var(--sky-pale); color: var(--sky); border-color: var(--sky-mid); }
+  .copy-btn.copied { background: var(--green-pale); color: var(--green); border-color: #A7F3D0; }
+
+  .script-body {
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-60);
+    white-space: pre-wrap;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .script-placeholder {
+    background: #FFF3CD;
+    color: #92400E;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ── DECISION TREE ── */
+  .decision-tree {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .dt-node {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .dt-node:last-child { margin-bottom: 0; }
+  .dt-bullet {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .dt-content { flex: 1; }
+  .dt-condition {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .dt-action {
+    font-size: 13px;
+    color: var(--ink-60);
+    line-height: 1.55;
+  }
+  .dt-action a { color: var(--sky); text-decoration: none; }
+  .dt-connector {
+    margin-left: 13px;
+    border-left: 1.5px dashed var(--rule);
+    height: 16px;
+    margin-bottom: 4px;
+  }
+
+  /* ── QUICK REFERENCE TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .ref-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-30);
+    font-weight: 500;
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: #FAFAFA;
+  }
+  .ref-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-60);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: var(--sky-pale); }
+  .rate-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .rate-0 { background: var(--green-pale); color: var(--green); }
+  .rate-15 { background: var(--amber-pale); color: #B45309; }
+  .rate-10 { background: #EFF6FF; color: #1D4ED8; }
+  .rate-na { background: var(--ink-10); color: var(--ink-30); }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-info { background: var(--sky-pale); border-left: 3px solid var(--sky); }
+  .callout-warn { background: var(--amber-pale); border-left: 3px solid var(--amber); }
+  .callout-stop { background: var(--red-pale); border-left: 3px solid var(--red); }
+  .callout-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .callout-text { color: var(--ink); }
+  .callout-text strong { font-weight: 600; }
+
+  /* ── SEARCH HIGHLIGHT ── */
+  mark {
+    background: #FBBF24;
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--ink-30);
+    font-size: 14px;
+    display: none;
+  }
+  .no-results.visible { display: block; }
+
+  /* ── SCROLLBAR ── */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <span class="header-logo">Skydo</span>
+    <div class="header-divider"></div>
+    <span class="header-doc">W-8BEN · Agent SOP</span>
+  </div>
+  <span class="header-meta">Last updated: 3 Jun 2026</span>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section-label">Sections</div>
+    <a class="sidebar-link active" onclick="scrollTo('how-to-use')">How to use this SOP</a>
+    <a class="sidebar-link" onclick="scrollTo('overview')">Overview</a>
+    <a class="sidebar-link" onclick="scrollTo('eligibility')">Who gets this feature</a>
+    <a class="sidebar-link" onclick="scrollTo('how-it-works')">How it works</a>
+    <a class="sidebar-link" onclick="scrollTo('signing')">Signing instructions</a>
+    <a class="sidebar-link" onclick="scrollTo('delivery-email')">Delivery email template</a>
+    <a class="sidebar-link" onclick="scrollTo('income-types')">Income type reference</a>
+    <a class="sidebar-link" onclick="scrollTo('faq-responses')">FAQ responses</a>
+    <a class="sidebar-link" onclick="scrollTo('scripts')">Response scripts</a>
+    <a class="sidebar-link" onclick="scrollTo('escalation')">Escalation guide</a>
+    <div class="sidebar-section-label">Quick Links</div>
+    <a class="sidebar-link" onclick="scrollTo('scripts')">→ Copy-paste scripts</a>
+    <a class="sidebar-link" onclick="scrollTo('income-types')">→ Treaty rate table</a>
+    <a class="sidebar-link" onclick="scrollTo('signing')">→ Signing steps</a>
+    <a class="sidebar-link" onclick="scrollTo('escalation')">→ When to escalate</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" id="searchInput" placeholder="Search anything — 'rejected form', 'income type', 'W-9'…" oninput="handleSearch()">
+      </div>
+      <div class="search-results-count" id="searchCount"></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="page-hero">
+      <div class="page-eyebrow">Standard Operating Procedure</div>
+      <h1 class="page-title">W-8BEN Form Generation</h1>
+      <p class="page-subtitle">Everything you need to handle W-8BEN queries from exporters — from what the form is, to generating it, to resolving rejections and escalations.</p>
+      <div class="page-updated">Owner: Bhumika Saxena · Product launch: June 2026 · For: CS & Sales</div>
+    </div>
+
+    <div id="no-results-msg" class="no-results">No matching content found. Try a different keyword.</div>
+
+    <!-- SECTION 0: HOW TO USE THIS SOP -->
+    <section class="sop-section" id="how-to-use">
+      <div class="section-header">
+        <div class="section-icon" style="background:#F5F3FF;">🗺️</div>
+        <h2 class="section-title">How to use this SOP</h2>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">💡</span>
+        <span class="callout-text"><strong>New to this?</strong> Read the Overview and How it works sections first, then bookmark this page. For live queries, use the search bar — type a keyword from what the exporter said and jump straight to the right response.</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;">
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; padding:18px;">
+          <div style="font-size:11px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-30); margin-bottom:10px;">Scenario → Where to go</div>
+          <div style="font-size:13px; color:var(--ink-60); line-height:2;">
+            <span style="color:var(--ink); font-weight:500;">Exporter asks "what is W-8BEN?"</span><br>→ Overview section<br>
+            <span style="color:var(--ink); font-weight:500;">Checking if they're eligible</span><br>→ Who gets this feature<br>
+            <span style="color:var(--ink); font-weight:500;">Unsure which income type</span><br>→ Income type reference table<br>
+            <span style="color:var(--ink); font-weight:500;">PDF not received</span><br>→ Search "not received" or How it works<br>
+            <span style="color:var(--ink); font-weight:500;">Needs to sign the form</span><br>→ Signing instructions<br>
+            <span style="color:var(--ink); font-weight:500;">Client rejected the form</span><br>→ Search "rejected" or FAQ responses<br>
+            <span style="color:var(--ink); font-weight:500;">Ready-to-send reply</span><br>→ Response scripts (one-click copy)
+          </div>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; padding:18px;">
+          <div style="font-size:11px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-30); margin-bottom:10px;">Tips for faster use</div>
+          <div style="font-size:13px; color:var(--ink-60); line-height:1.9;">
+            <p>🔍 <strong>Search bar</strong> — type any keyword (e.g. "goods", "W-9", "signature") to filter all cards instantly.</p>
+            <p style="margin-top:8px;">📋 <strong>Copy button</strong> — every response script has a one-click copy button. Paste directly into your support tool.</p>
+            <p style="margin-top:8px;">▾ <strong>Expand cards</strong> — click any FAQ card to expand it. Click again to collapse.</p>
+            <p style="margin-top:8px;">📌 <strong>Sidebar</strong> — click any section link to jump there instantly. Updates as you scroll.</p>
+            <p style="margin-top:8px;">⚠️ <strong>Escalation</strong> — when in doubt, always escalate to Bhumika rather than guessing on tax specifics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: OVERVIEW -->
+    <section class="sop-section" id="overview">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EEF2FF;">📋</div>
+        <h2 class="section-title">Overview</h2>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <span class="callout-text"><strong>What changed:</strong> Skydo now generates pre-filled W-8BEN PDFs for eligible exporters. The form is sent to the exporter's email within 24 hours of submission. Skydo does <em>not</em> submit the form to the client or the IRS — that is the exporter's responsibility.</span>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card" data-tags="what is w8ben w-8ben overview tax">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">DEF</span>
+            <span class="faq-question-text">What is a W-8BEN?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>A W-8BEN is a US tax form that a non-US person gives to their US client. It certifies that the payee is not a US person, and invokes the applicable tax treaty (India–US in our case) to reduce or eliminate withholding tax on the payment.</p>
+            <p>Without it, the US client may be required to withhold up to <strong>30%</strong> of the payment before sending it.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="w9 w-9 wrong form">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">DEF</span>
+            <span class="faq-question-text">Difference: W-8BEN vs W-9 vs W-8BEN-E</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p><strong>W-9</strong> — For US persons only. Indian exporters should never fill this.</p>
+            <p><strong>W-8BEN</strong> — For non-US individuals and sole proprietors. This is what Skydo generates.</p>
+            <p><strong>W-8BEN-E</strong> — For non-US companies, LLPs, and partnerships. Out of scope for this phase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ELIGIBILITY -->
+    <section class="sop-section" id="eligibility">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ECFDF5;">✅</div>
+        <h2 class="section-title">Who gets this feature</h2>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <span class="callout-text"><strong>Always check eligibility first</strong> before sharing the form link or troubleshooting.</span>
+      </div>
+
+      <div class="decision-tree">
+        <div class="dt-node">
+          <div class="dt-bullet" style="background:#ECFDF5;color:#059669;">1</div>
+          <div class="dt-content">
+            <div class="dt-condition">Exporter's business type must be FREELANCER or SOLE_PROPRIETORSHIP</div>
+            <div class="dt-action">If COMPANY, LLP, or PARTNERSHIP → they need W-8BEN-E which is out of scope. Tell them this will be supported in a future phase. Log a support ticket.</div>
+          </div>
+        </div>
+        <div class="dt-connector"></div>
+        <div class="dt-node">
+          <div class="dt-bullet" style="background:#ECFDF5;color:#059669;">2</div>
+          <div class="dt-content">
+            <div class="dt-condition">Client must be a US BUSINESS importer</div>
+            <div class="dt-action">If client country ≠ US, or importer category = PERSONAL / UNKNOWN → W-8BEN does not apply. Guide the exporter to consult their CA.</div>
+          </div>
+        </div>
+        <div class="dt-connector"></div>
+        <div class="dt-node">
+          <div class="dt-bullet" style="background:#ECFDF5;color:#059669;">3</div>
+          <div class="dt-content">
+            <div class="dt-condition">Export type: Services (not goods only)</div>
+            <div class="dt-action">Goods-only exporters typically don't need W-8BEN unless they also provide services alongside. See escalation guide if the client is asking for it anyway.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW IT WORKS -->
+    <section class="sop-section" id="how-it-works">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FFF7ED;">⚙️</div>
+        <h2 class="section-title">How it works (end-to-end)</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card" data-tags="flow steps process how generate pdf">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FLOW</span>
+            <span class="faq-question-text">Step-by-step: exporter journey</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p><strong>1. Entry point</strong> — Exporter clicks "Generate W-8BEN" from the dashboard (invoice page, client list, client detail page) or via launch email/WhatsApp.</p>
+            <p><strong>2. Google Form</strong> — Opens a pre-filled form in a new tab. Skydo pre-fills email, address, DOB if available. Exporter fills missing fields + selects income type + submits declaration.</p>
+            <p><strong>3. PDF generation</strong> — Within 24 hours, Skydo's system generates the pre-filled PDF and emails it to the exporter's registered email.</p>
+            <p><strong>4. Signing</strong> — Exporter signs the PDF (instructions in the email for Mac/Windows/iPhone/Android or print & scan).</p>
+            <p><strong>5. Submission</strong> — Exporter sends the signed form directly to their US client. Skydo does not submit to the client or IRS.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="24 hours pdf not received delay">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">OPS</span>
+            <span class="faq-question-text">PDF delivery timeline and what to do if delayed</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>PDFs are generated and sent within <strong>24 hours</strong> of form submission.</p>
+            <p>If the exporter says they haven't received it after 24 hours:</p>
+            <p>1. Ask them to check their spam/junk folder first.</p>
+            <p>2. Confirm the email address they used in the form matches their Skydo-registered email.</p>
+            <p>3. If still missing, escalate to Bhumika with: name, email used in form, and submission date/time.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="sign signature how to sign pdf">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">OPS</span>
+            <span class="faq-question-text">How does the exporter sign the PDF?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>The delivery email includes device-specific instructions for signing. Options:</p>
+            <p>• <strong>Mac</strong> — Open in Preview, use Markup → Signature</p>
+            <p>• <strong>Windows</strong> — Adobe Acrobat Reader, Fill &amp; Sign</p>
+            <p>• <strong>iPhone/Android</strong> — Adobe Fill &amp; Sign app (free)</p>
+            <p>• <strong>Print</strong> — Print, sign by hand, scan and send</p>
+            <p>If the exporter can't find the signing instructions, resend them the delivery email or share the signing steps directly in chat.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="validity expiry 3 years how long valid">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">RULE</span>
+            <span class="faq-question-text">How long is the form valid?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>The W-8BEN is valid for <strong>3 years from the date of signing</strong>. After expiry, the exporter must generate and submit a new one.</p>
+            <p>If the exporter's address, entity type, or service type has changed since they last submitted a form, they should generate a new one even if it's within 3 years.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="multiple clients same form share">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">RULE</span>
+            <span class="faq-question-text">Can one form be used for multiple US clients?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Technically, a separate form is needed per client relationship. However, if the exporter provides the same type of service to multiple US clients, the form details are identical — they can fill the Skydo form once and share the signed PDF with multiple clients.</p>
+            <p>If they serve different income types to different clients, they should generate separate submissions for each income type.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SIGNING INSTRUCTIONS -->
+    <section class="sop-section" id="signing">
+      <div class="section-header">
+        <div class="section-icon" style="background:#F0FDF4;">✍️</div>
+        <h2 class="section-title">Signing instructions</h2>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <span class="callout-text"><strong>An unsigned W-8BEN is not valid.</strong> The most common reason for client rejection is that the exporter sent the unsigned PDF. Always remind exporters to sign before sharing.</span>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <span class="callout-text">Part III of the form is where the signature goes. The exporter must also write the date in <strong>MM-DD-YYYY</strong> format and print their name below the signature line.</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden;">
+          <div style="background:#F8F8FC; border-bottom:1px solid var(--rule); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:18px;">🍎</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ink);">Mac</span>
+          </div>
+          <div style="padding:14px 16px; font-size:13px; color:var(--ink-60); line-height:1.8;">
+            <p>1. Open PDF in <strong>Preview</strong></p>
+            <p>2. Click the <strong>Markup</strong> toolbar icon (pencil tip)</p>
+            <p>3. Click the <strong>Signature</strong> icon → Create signature</p>
+            <p>4. Draw or use trackpad / camera</p>
+            <p>5. Place signature on Part III</p>
+            <p>6. Add date in the date field</p>
+            <p>7. <strong>File → Save</strong></p>
+          </div>
+        </div>
+
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden;">
+          <div style="background:#F8F8FC; border-bottom:1px solid var(--rule); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:18px;">🪟</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ink);">Windows</span>
+          </div>
+          <div style="padding:14px 16px; font-size:13px; color:var(--ink-60); line-height:1.8;">
+            <p>1. Open in <strong>Adobe Acrobat Reader</strong> (free at get.adobe.com/reader)</p>
+            <p>2. Click <strong>Fill &amp; Sign</strong> in the right panel</p>
+            <p>3. Click <strong>Add Signature</strong> → draw or type name</p>
+            <p>4. Place on Part III</p>
+            <p>5. Click date field and enter in MM-DD-YYYY</p>
+            <p>6. <strong>File → Save As</strong></p>
+          </div>
+        </div>
+
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden;">
+          <div style="background:#F8F8FC; border-bottom:1px solid var(--rule); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:18px;">📱</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ink);">iPhone</span>
+          </div>
+          <div style="padding:14px 16px; font-size:13px; color:var(--ink-60); line-height:1.8;">
+            <p>1. Open the PDF attachment</p>
+            <p>2. Tap the <strong>Markup icon</strong> (pencil in circle, top right)</p>
+            <p>3. Tap <strong>+</strong> → <strong>Signature</strong></p>
+            <p>4. Draw signature with finger → Done</p>
+            <p>5. Drag to place on Part III</p>
+            <p>6. Tap Done → Share / Save to Files</p>
+          </div>
+        </div>
+
+        <div style="background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden;">
+          <div style="background:#F8F8FC; border-bottom:1px solid var(--rule); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:18px;">🤖</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ink);">Android</span>
+          </div>
+          <div style="padding:14px 16px; font-size:13px; color:var(--ink-60); line-height:1.8;">
+            <p>1. Download <strong>Adobe Acrobat</strong> (free, Play Store)</p>
+            <p>2. Open PDF → tap <strong>Fill &amp; Sign</strong></p>
+            <p>3. Tap <strong>Add Signature</strong> → draw with finger</p>
+            <p>4. Place on Part III</p>
+            <p>5. Add date in MM-DD-YYYY format</p>
+            <p>6. Save and share</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:10px; background:var(--white); border:1px solid var(--rule); border-radius:10px; overflow:hidden;">
+        <div style="background:#F8F8FC; border-bottom:1px solid var(--rule); padding:12px 16px; display:flex; align-items:center; gap:10px;">
+          <span style="font-size:18px;">🖨️</span>
+          <span style="font-size:13px; font-weight:600; color:var(--ink);">Print & sign by hand</span>
+        </div>
+        <div style="padding:14px 16px; font-size:13px; color:var(--ink-60); line-height:1.8;">
+          Print the PDF → Sign Part III by hand → Write the date (MM-DD-YYYY) → Scan or photograph clearly → Send the scanned file to your US client (not a photo of a crumpled printout — quality matters for compliance).
+        </div>
+      </div>
+
+      <div style="margin-top:14px;" class="callout callout-info" data-tags="checklist before sending sign">
+        <span class="callout-icon">✅</span>
+        <span class="callout-text">
+          <strong>Pre-send checklist — remind exporters to verify before sharing:</strong><br>
+          · Name, address, and PAN are correct<br>
+          · Signature is present in Part III<br>
+          · Date is filled in MM-DD-YYYY format<br>
+          · Printed name is written below the signature line<br>
+          · The form is valid for 3 years from the date signed
+        </span>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DELIVERY EMAIL TEMPLATE -->
+    <section class="sop-section" id="delivery-email">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EEF2FF;">📧</div>
+        <h2 class="section-title">Delivery email template</h2>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <span class="callout-text">This is the email Skydo sends to exporters when their W-8BEN PDF is ready. Use this as a reference when an exporter says they're confused about what to do after receiving the form.</span>
+      </div>
+
+      <div class="script-card" data-tags="delivery email template pdf ready sign send">
+        <div class="script-header">
+          <span class="script-tag tag-email">Outbound Email</span>
+          <span class="script-title">W-8BEN delivery email (sent by Skydo on PDF generation)</span>
+          <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+        </div>
+        <div class="script-body" data-text="Subject: Your W-8BEN is ready — sign and share with your US client
+
+Hi [Name],
+
+Your pre-filled W-8BEN is attached. Before sharing it with your US client, you need to sign and date it in Part III — an unsigned form is not valid.
+
+How to sign:
+
+Mac: Open in Preview → Markup icon → Signature icon → Create signature → Place on Part III → Save
+
+Windows: Open in Adobe Acrobat Reader (free at get.adobe.com/reader) → Fill & Sign → Add Signature → Place on Part III → Add date → Save
+
+iPhone: Open attachment → Tap markup icon → Tap + → Signature → Place on Part III → Done
+
+Android: Download Adobe Acrobat (free, Play Store) → Fill & Sign → Add Signature → Place on Part III → Add date → Save
+
+Prefer pen and paper? Print it, sign by hand, write the date, then scan or photograph before sending.
+
+Before you send it to your client, check that:
+• Your name, address, and PAN are correct
+• Date is in MM-DD-YYYY format
+• The form is valid for 3 years from the date you sign it
+• You can share the same signed PDF with multiple US clients if you provide them the same type of service
+
+If anything looks incorrect, reply to this email and we'll regenerate the form for you.
+
+Best,
+Bhumika
+Team Skydo">
+          <strong>Subject: Your W-8BEN is ready — sign and share with your US client</strong><br><br>
+          Hi <span class="script-placeholder">[Name]</span>,<br><br>
+          Your pre-filled W-8BEN is attached. Before sharing it with your US client, you need to sign and date it in Part III — an unsigned form is not valid.<br><br>
+          <strong>How to sign:</strong><br><br>
+          <strong>Mac:</strong> Open in Preview → Markup icon → Signature icon → Create signature → Place on Part III → Save<br><br>
+          <strong>Windows:</strong> Open in Adobe Acrobat Reader (free at get.adobe.com/reader) → Fill &amp; Sign → Add Signature → Place on Part III → Add date → Save<br><br>
+          <strong>iPhone:</strong> Open attachment → Tap markup icon → Tap + → Signature → Place on Part III → Done<br><br>
+          <strong>Android:</strong> Download Adobe Acrobat (free, Play Store) → Fill &amp; Sign → Add Signature → Place on Part III → Add date → Save<br><br>
+          Prefer pen and paper? Print it, sign by hand, write the date, then scan or photograph before sending.<br><br>
+          <strong>Before you send it to your client, check that:</strong><br>
+          • Your name, address, and PAN are correct<br>
+          • Date is in MM-DD-YYYY format<br>
+          • The form is valid for <strong>3 years</strong> from the date you sign it<br>
+          • You can share the same signed PDF with <strong>multiple US clients</strong> if you provide them the same type of service<br><br>
+          If anything looks incorrect, reply to this email and we'll regenerate the form for you.<br><br>
+          Best,<br>
+          Bhumika<br>
+          Team Skydo
+        </div>
+      </div>
+
+      <div style="margin-top:14px;" class="callout callout-warn" data-tags="email delivery what fields pre-filled">
+        <span class="callout-icon">📋</span>
+        <span class="callout-text">
+          <strong>What's pre-filled in the PDF (from Skydo's records):</strong> Full legal name · Country of citizenship (always India) · Permanent residence address · PAN (Foreign tax ID, Line 6a) · Date of birth · Treaty country (India) · Treaty article, paragraph, and withholding rate (derived from income type) · Additional conditions text<br><br>
+          <strong>What the exporter fills themselves:</strong> Mailing address if different · Income type description (free text) · Signature · Date of signature
+        </span>
+      </div>
+    </section>
+
+    <!-- SECTION 6 (was 4): INCOME TYPES -->
+    <section class="sop-section" id="income-types">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FFF7ED;">📊</div>
+        <h2 class="section-title">Income type reference</h2>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <span class="callout-text">This is the most common source of agent queries. Use the table below to quickly identify and confirm the correct income type for an exporter.</span>
+      </div>
+
+      <div style="overflow-x:auto; border-radius:10px; border:1px solid var(--rule);">
+        <table class="ref-table" id="income-table">
+          <thead>
+            <tr>
+              <th>Service type</th>
+              <th>Select in form</th>
+              <th>Treaty</th>
+              <th>Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tags="IT support maintenance operation systems">
+              <td>IT support, maintenance, operating systems for client</td>
+              <td><strong>IT services / software maintenance</strong></td>
+              <td>Article 15, §1</td>
+              <td><span class="rate-badge rate-0">0%</span></td>
+            </tr>
+            <tr data-tags="strategy advice consulting management advisory">
+              <td>Strategic, commercial, or management advice</td>
+              <td><strong>Business consulting / advisory services</strong></td>
+              <td>Article 15, §1</td>
+              <td><span class="rate-badge rate-0">0%</span></td>
+            </tr>
+            <tr data-tags="graphic design visual content writing creative">
+              <td>Graphic design, visual design, or content writing</td>
+              <td><strong>Design / creative services</strong></td>
+              <td>Article 15, §1</td>
+              <td><span class="rate-badge rate-0">0%</span></td>
+            </tr>
+            <tr data-tags="software development coding program codebase custom">
+              <td>Write, modify, or transfer a software program / codebase</td>
+              <td><strong>Custom software development</strong></td>
+              <td>Article 12, §4(b)</td>
+              <td><span class="rate-badge rate-15">15%</span></td>
+            </tr>
+            <tr data-tags="training knowledge transfer technical consulting">
+              <td>Train client's team or transfer technical knowledge / processes</td>
+              <td><strong>Technical consulting / knowledge transfer</strong></td>
+              <td>Article 12, §4(b)</td>
+              <td><span class="rate-badge rate-15">15%</span></td>
+            </tr>
+            <tr data-tags="architecture engineering drawings plans design">
+              <td>Architectural drawings, engineering designs, or technical plans</td>
+              <td><strong>Architectural or engineering services</strong></td>
+              <td>Article 12, §4(b)</td>
+              <td><span class="rate-badge rate-15">15%</span></td>
+            </tr>
+            <tr data-tags="royalties IP patent trademark software licensing packaged">
+              <td>Client pays to use IP, patent, trademark, copyright, or packaged software</td>
+              <td><strong>Royalties / IP licensing / packaged software</strong></td>
+              <td>Article 12, §2(a)(ii)</td>
+              <td><span class="rate-badge rate-15">15%</span></td>
+            </tr>
+            <tr data-tags="equipment rental lease">
+              <td>Client pays to use equipment the exporter owns</td>
+              <td><strong>Equipment rental / leasing</strong></td>
+              <td>Article 12, §2(b)</td>
+              <td><span class="rate-badge rate-10">10%</span></td>
+            </tr>
+            <tr data-tags="goods export physical products">
+              <td>Selling physical goods to US client</td>
+              <td><strong>Goods export</strong></td>
+              <td>N/A</td>
+              <td><span class="rate-badge rate-na">No PDF</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:14px;" class="callout callout-warn" data-tags="goods export physical no pdf">
+        <span class="callout-icon">⚠️</span>
+        <span class="callout-text"><strong>Goods export selected:</strong> The form will display a message — no PDF is generated. Tell the exporter: "W-8BEN typically does not apply to goods exports. If your business has employees, agents, or offices in the US, they should contact support@skydo.com before proceeding."</span>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FAQ RESPONSES -->
+    <section class="sop-section" id="faq-responses">
+      <div class="section-header">
+        <div class="section-icon" style="background:#F5F3FF;">💬</div>
+        <h2 class="section-title">FAQ responses</h2>
+      </div>
+
+      <div class="faq-grid">
+
+        <div class="faq-card" data-tags="company LLP partnership w-8ben-e not supported">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Exporter is a company, LLP, or partnership — can they use this?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Not yet. The current version supports <strong>individuals and sole proprietors only</strong>. Companies, LLPs, and partnerships need a W-8BEN-E, which will be supported in a future phase.</p>
+            <p>Action: Inform the exporter, note their email for future notification, and log the ticket as a product insight.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="W-9 wrong form client asked non-US">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Client asked for a W-9, not a W-8BEN</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>W-9 is for US persons. The exporter should tell their client they are a non-US person and share the W-8BEN instead. Most US clients will accept this once they understand the distinction.</p>
+            <p>Suggested message for the exporter to send their client: <em>"I am a non-US person based in India. The correct form for me is a W-8BEN, not a W-9. I'm attaching the completed W-8BEN for your records."</em></p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="rejected form client rejection wrong incorrect missing">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Client rejected the W-8BEN — what do we do?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ask the exporter what specific reason their client gave. Common reasons:</p>
+            <p>• <strong>Missing signature</strong> — Exporter forgot to sign before sending. Direct them to signing instructions.</p>
+            <p>• <strong>Incorrect income type</strong> — Regenerate with correct income type using the income type table above.</p>
+            <p>• <strong>Client expected W-9</strong> — Use the W-9 vs W-8BEN script to help them respond to their client.</p>
+            <p>• <strong>Other / unclear reason</strong> — Escalate: get the rejection message verbatim and flag for Bhumika review.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="wrong error something incorrect regenerate fix">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Something in the PDF is wrong</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ask the exporter to reply to their delivery email with the specific correction needed. The team will regenerate the form and resend the corrected PDF.</p>
+            <p>If the correction involves income type, confirm the right type with the exporter using the income type reference table before regenerating.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="charge cost free price">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Is there a charge?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. W-8BEN generation is completely free.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="IRS submit government file filing">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Does Skydo submit the form to the IRS or to the client?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. Skydo generates the pre-filled PDF and emails it to the exporter. <strong>The exporter signs it and shares it directly with their US client.</strong> The IRS is not involved — the form goes to the client only, not to any government authority.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="goods export physical products do I need it">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Exporter sells goods, not services — do they need this?</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>W-8BEN typically does not apply to straightforward goods exports. If their client is asking for it, it may be because they also provide services alongside the goods, or because their client's compliance team has a blanket request.</p>
+            <p>Action: Ask whether they provide any services alongside the goods. If purely goods → advise them to clarify with their client. If services are involved → help them identify the right income type and generate the form.</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="income type unsure not sure which select">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">FAQ</span>
+            <span class="faq-question-text">Exporter is unsure which income type to select</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Use the income type reference table in this SOP to identify the right category. Ask: <em>"What exactly do you deliver to your US client — do you write code and hand over a program, or do you provide ongoing support and maintenance?"</em></p>
+            <p>The most common confusion is between <strong>IT services / software maintenance</strong> (0%) and <strong>Custom software development</strong> (15%). Key question: Does the client receive a working program or codebase they keep? If yes → software dev. If they're paying for ongoing support/ops → IT services.</p>
+            <p>If still unclear after this conversation, flag for Bhumika as a product insight before advising.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: RESPONSE SCRIPTS -->
+    <section class="sop-section" id="scripts">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FFF7ED;">📝</div>
+        <h2 class="section-title">Response scripts</h2>
+      </div>
+
+      <div id="scripts-container">
+
+        <div class="script-card" data-tags="introduce explain w8ben what is form exporter first time">
+          <div class="script-header">
+            <span class="script-tag tag-email">Email / Chat</span>
+            <span class="script-title">Introducing W-8BEN to an exporter asking what it is</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+A W-8BEN is a US tax form that you give to your US client. It certifies that you're not a US person and invokes the India–US tax treaty, which can reduce or eliminate the tax your client would otherwise withhold from your payment (up to 30% without this form).
+
+Skydo can now generate a pre-filled W-8BEN for you for free. Here's the link to get started: [Google Form link]
+
+Once you submit, you'll receive a ready-to-sign PDF at your Skydo-registered email within 24 hours. You sign it and share it directly with your US client — Skydo does not submit it on your behalf.
+
+Let us know if you have any questions.">Hi <span class="script-placeholder">[Name]</span>,
+
+A W-8BEN is a US tax form that you give to your US client. It certifies that you're not a US person and invokes the India–US tax treaty, which can reduce or eliminate the tax your client would otherwise withhold from your payment (up to 30% without this form).
+
+Skydo can now generate a pre-filled W-8BEN for you for free. Here's the link to get started: <span class="script-placeholder">[Google Form link]</span>
+
+Once you submit, you'll receive a ready-to-sign PDF at your Skydo-registered email within 24 hours. You sign it and share it directly with your US client — Skydo does not submit it on your behalf.
+
+Let us know if you have any questions.</div>
+        </div>
+
+        <div class="script-card" data-tags="pdf not received delay not got 24 hours">
+          <div class="script-header">
+            <span class="script-tag tag-chat">Chat</span>
+            <span class="script-title">PDF not received after 24 hours</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+Sorry to hear you haven't received the PDF yet. Could you please:
+1. Check your spam or junk folder — the email sometimes lands there.
+2. Confirm the email address you used when filling the form.
+
+If it's not in spam and you've checked the email address, please share those details and we'll look into this and resend the PDF to you.">Hi <span class="script-placeholder">[Name]</span>,
+
+Sorry to hear you haven't received the PDF yet. Could you please:
+1. Check your spam or junk folder — the email sometimes lands there.
+2. Confirm the email address you used when filling the form.
+
+If it's not in spam and you've checked the email address, please share those details and we'll look into this and resend the PDF to you.</div>
+        </div>
+
+        <div class="script-card" data-tags="W-9 wrong client asked w9 not w8ben">
+          <div class="script-header">
+            <span class="script-tag tag-email">Email / Chat</span>
+            <span class="script-title">Client asked for W-9 instead of W-8BEN</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+W-9 is for US persons only. Since you're based in India, you need to provide a W-8BEN instead.
+
+Here's a suggested message you can send to your client:
+
+---
+'I am a non-US person based in India. The correct form for me is a W-8BEN, not a W-9. Please find the completed W-8BEN attached.'
+---
+
+Most US clients will accept the W-8BEN once they understand the distinction. If your client still insists on a W-9, please share their exact response with us and we'll help you resolve it.">Hi <span class="script-placeholder">[Name]</span>,
+
+W-9 is for US persons only. Since you're based in India, you need to provide a W-8BEN instead.
+
+Here's a suggested message you can send to your client:
+
+---
+<em>"I am a non-US person based in India. The correct form for me is a W-8BEN, not a W-9. Please find the completed W-8BEN attached."</em>
+---
+
+Most US clients will accept the W-8BEN once they understand the distinction. If your client still insists on a W-9, please share their exact response with us and we'll help you resolve it.</div>
+        </div>
+
+        <div class="script-card" data-tags="rejected form client rejected missing signature incorrect">
+          <div class="script-header">
+            <span class="script-tag tag-chat">Chat</span>
+            <span class="script-title">Client rejected the form (reason: missing signature)</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+The W-8BEN needs to be signed before you send it to your client — an unsigned form is not valid.
+
+To sign the PDF:
+• Mac: Open in Preview → Markup → Signature
+• Windows: Open in Adobe Acrobat Reader → Fill & Sign
+• iPhone/Android: Use the free Adobe Fill & Sign app
+• Or print, sign by hand, and scan
+
+Once signed, please resend it to your US client. Let us know if you need any help with the signing process.">Hi <span class="script-placeholder">[Name]</span>,
+
+The W-8BEN needs to be signed before you send it to your client — an unsigned form is not valid.
+
+To sign the PDF:
+• Mac: Open in Preview → Markup → Signature
+• Windows: Open in Adobe Acrobat Reader → Fill &amp; Sign
+• iPhone/Android: Use the free Adobe Fill &amp; Sign app
+• Or print, sign by hand, and scan
+
+Once signed, please resend it to your US client. Let us know if you need any help with the signing process.</div>
+        </div>
+
+        <div class="script-card" data-tags="company LLP partnership W-8BEN-E not supported out of scope">
+          <div class="script-header">
+            <span class="script-tag tag-warning">Warning</span>
+            <span class="script-title">Exporter is a company / LLP / partnership</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+Our W-8BEN generation currently supports freelancers and sole proprietors only. Companies, LLPs, and partnerships need a W-8BEN-E, which we're planning to support in a future phase.
+
+We've noted your interest and will reach out when W-8BEN-E support is live. In the meantime, you may want to speak with your CA to generate this form.
+
+Apologies for the inconvenience.">Hi <span class="script-placeholder">[Name]</span>,
+
+Our W-8BEN generation currently supports freelancers and sole proprietors only. Companies, LLPs, and partnerships need a W-8BEN-E, which we're planning to support in a future phase.
+
+We've noted your interest and will reach out when W-8BEN-E support is live. In the meantime, you may want to speak with your CA to generate this form.
+
+Apologies for the inconvenience.</div>
+        </div>
+
+        <div class="script-card" data-tags="goods export physical products no form">
+          <div class="script-header">
+            <span class="script-tag tag-warning">Warning</span>
+            <span class="script-title">Exporter sells goods only (no services)</span>
+            <button class="copy-btn" onclick="copyScript(this)">Copy</button>
+          </div>
+          <div class="script-body" data-text="Hi [Name],
+
+W-8BEN typically doesn't apply to straightforward goods exports. If your US client is asking for it, it's usually because:
+1. You also provide some services alongside the goods, or
+2. Their compliance team has a blanket request for all vendors.
+
+Could you confirm whether you provide any services to your US client, or if it's purely a goods export? Based on that we can advise whether you need to generate the form and which income type applies.
+
+If you have employees, agents, or offices in the US, please write to us at support@skydo.com before proceeding.">Hi <span class="script-placeholder">[Name]</span>,
+
+W-8BEN typically doesn't apply to straightforward goods exports. If your US client is asking for it, it's usually because:
+1. You also provide some services alongside the goods, or
+2. Their compliance team has a blanket request for all vendors.
+
+Could you confirm whether you provide any services to your US client, or if it's purely a goods export? Based on that we can advise whether you need to generate the form and which income type applies.
+
+If you have employees, agents, or offices in the US, please write to support@skydo.com before proceeding.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 7: ESCALATION -->
+    <section class="sop-section" id="escalation">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FEF2F2;">🚨</div>
+        <h2 class="section-title">Escalation guide</h2>
+      </div>
+
+      <div class="callout callout-stop">
+        <span class="callout-icon">🛑</span>
+        <span class="callout-text"><strong>Escalate to Bhumika Saxena</strong> for any of the following scenarios. Do not guess or improvise on tax treaty specifics.</span>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card" data-tags="escalate when flag bhumika">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">ESC</span>
+            <span class="faq-question-text">When to escalate — checklist</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>• PDF not received after 24 hours and spam folder checked</p>
+            <p>• Form rejected by client with an unclear or unusual reason</p>
+            <p>• Income type is genuinely ambiguous after consulting the reference table</p>
+            <p>• Exporter has US presence (employees, agents, or offices in the US)</p>
+            <p>• Exporter is a company, LLP, or partnership asking for W-8BEN-E</p>
+            <p>• Goods exporter whose client is asking for a W-8BEN</p>
+            <p>• API error or PDF generation failure reported</p>
+            <p>• Any query involving tax advice or liability</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="escalation format what to include when escalating">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">ESC</span>
+            <span class="faq-question-text">What to include when escalating</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Always include:</p>
+            <p>• Exporter's name and registered email</p>
+            <p>• Ticket/conversation ID</p>
+            <p>• The exporter's query verbatim (copy-paste, don't paraphrase)</p>
+            <p>• What you've already tried or told the exporter</p>
+            <p>• If form rejection: the rejection message from the client verbatim</p>
+          </div>
+        </div>
+
+        <div class="faq-card" data-tags="tax advice liability do not">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span class="faq-q-badge">STOP</span>
+            <span class="faq-question-text">Things agents must NOT advise on</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>• Do not advise on whether withholding tax is legally correct or incorrect</p>
+            <p>• Do not advise on treaty interpretation beyond what's in this SOP</p>
+            <p>• Do not advise goods exporters on whether they "need" the form — escalate</p>
+            <p>• Do not advise exporters with US presence without escalating first</p>
+            <p>• Do not confirm income type if genuinely ambiguous — escalate</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ── ACCORDION ──
+  function toggleFaq(btn) {
+    const card = btn.closest('.faq-card');
+    card.classList.toggle('open');
+  }
+
+  // ── SIDEBAR SCROLL ──
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // ── COPY SCRIPT ──
+  function copyScript(btn) {
+    const body = btn.closest('.script-card').querySelector('.script-body');
+    const text = body.getAttribute('data-text');
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // ── SEARCH ──
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const count = document.getElementById('searchCount');
+    const noResults = document.getElementById('no-results-msg');
+
+    // Remove existing highlights
+    document.querySelectorAll('mark').forEach(m => {
+      m.outerHTML = m.innerHTML;
+    });
+
+    if (!q) {
+      document.querySelectorAll('.faq-card, .script-card').forEach(el => el.classList.remove('hidden', 'highlighted'));
+      document.querySelectorAll('tr[data-tags]').forEach(el => el.style.display = '');
+      count.textContent = '';
+      noResults.classList.remove('visible');
+      return;
+    }
+
+    let visible = 0;
+
+    // FAQ and script cards
+    document.querySelectorAll('.faq-card, .script-card').forEach(card => {
+      const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+      const text = card.textContent.toLowerCase();
+      const match = tags.includes(q) || text.includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) { card.classList.add('highlighted'); visible++; }
+      else card.classList.remove('highlighted');
+    });
+
+    // Table rows
+    document.querySelectorAll('tr[data-tags]').forEach(row => {
+      const tags = (row.getAttribute('data-tags') || '').toLowerCase();
+      const text = row.textContent.toLowerCase();
+      const match = tags.includes(q) || text.includes(q);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    count.textContent = visible > 0 ? `${visible} result${visible !== 1 ? 's' : ''} found` : '';
+    noResults.classList.toggle('visible', visible === 0);
+  }
+
+  // ── ACTIVE SIDEBAR ON SCROLL ──
+  const sections = ['how-to-use','overview','eligibility','how-it-works','signing','delivery-email','income-types','faq-responses','scripts','escalation'];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 140) current = id;
+    });
+    document.querySelectorAll('.sidebar-link').forEach(l => {
+      l.classList.toggle('active', l.getAttribute('onclick') && l.getAttribute('onclick').includes(current));
+    });
+  });
+</script>
+</body>
+</html>
